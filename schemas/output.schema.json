@@ -1,0 +1,369 @@
+{
+  "$defs": {
+    "Contact": {
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "email",
+        "evidence"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "DomainResult": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial",
+            "failed",
+            "crawled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "intelligence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Intelligence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/PageRecord"
+          },
+          "title": "Pages",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        },
+        "context_tokens": {
+          "default": 0,
+          "title": "Context Tokens",
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "default": 0,
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "domain",
+        "status"
+      ],
+      "title": "DomainResult",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Short verbatim supporting excerpt from this source",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_url",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Intelligence": {
+      "additionalProperties": false,
+      "properties": {
+        "company_overview": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exactly two concise sentences, or null",
+          "title": "Company Overview"
+        },
+        "target_audience": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Audience"
+        },
+        "contact_points": {
+          "items": {
+            "$ref": "#/$defs/Contact"
+          },
+          "title": "Contact Points",
+          "type": "array"
+        },
+        "key_people": {
+          "items": {
+            "$ref": "#/$defs/Leader"
+          },
+          "title": "Key People",
+          "type": "array"
+        },
+        "overview_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Overview Evidence",
+          "type": "array"
+        },
+        "audience_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Audience Evidence",
+          "type": "array"
+        },
+        "data_confidence_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Data Confidence Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "company_overview",
+        "target_audience",
+        "contact_points",
+        "key_people",
+        "overview_evidence",
+        "audience_evidence",
+        "data_confidence_score"
+      ],
+      "title": "Intelligence",
+      "type": "object"
+    },
+    "Leader": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "linkedin_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linkedin Url"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "linkedin_url",
+        "evidence"
+      ],
+      "title": "Leader",
+      "type": "object"
+    },
+    "PageRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "status": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "blocked",
+            "failed",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Status"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "raw_html_chars": {
+          "default": 0,
+          "title": "Raw Html Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "PageRecord",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "requests": {
+          "default": 0,
+          "title": "Requests",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Cost Usd"
+        },
+        "cost_basis": {
+          "default": "Prices not configured",
+          "title": "Cost Basis",
+          "type": "string"
+        }
+      },
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "enrich",
+        "crawl"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/DomainResult"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "provider",
+    "model",
+    "mode"
+  ],
+  "title": "RunOutput",
+  "type": "object"
+}

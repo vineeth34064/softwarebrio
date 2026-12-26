@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-enrichment-agent"
+version = "1.0.0"
+description = "Evidence-grounded company research with Playwright and structured LLM extraction"
+requires-python = ">=3.11"
+dependencies = ["beautifulsoup4>=4.12,<5", "httpx>=0.28,<1", "playwright>=1.50,<2", "pydantic>=2.10,<3", "python-dotenv>=1.0,<2", "tiktoken>=0.9,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1"]
+
+[project.scripts]
+lead-enrich = "lead_enrichment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/lead_enrichment/report.py" = ["E501"] # Embedded HTML/CSS template.
+"tests/test_browser.py" = ["E501"] # Browser HTML fixtures.
